@@ -1,4 +1,8 @@
-// Jordan Bradlim — Lab 9
+// Jordan Bradlim — Lab 10
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
 
 const studentName = "Jordan Bradlim";
 let labsCompleted = 6;
@@ -12,10 +16,11 @@ const likeCount = document.querySelector("#like-count");
 const likeMessage = document.querySelector("#like-message");
 
 const LikeCounter = {
-  likes: 0,
+  likes: Number(localStorage.getItem("likes")) || 0,
 
   increment() {
     this.likes = this.likes + 1;
+    localStorage.setItem("likes", this.likes);
     this.render();
   },
 
@@ -32,6 +37,8 @@ const LikeCounter = {
   }
 };
 
+LikeCounter.render();
+
 if (likeBtn) {
   likeBtn.addEventListener("click", function() {
     LikeCounter.increment();
@@ -43,6 +50,8 @@ if (likeBtn) {
 const themeBtn = document.querySelector("#theme-btn");
 themeBtn.addEventListener("click", function() {
   document.body.classList.toggle("dark");
+  const isDark = document.body.classList.contains("dark");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
 });
 
 const goals = ["HTML", "CSS", "JavaScript", "Git"];
@@ -88,3 +97,22 @@ async function loadFact() {
 }
 
 factBtn.addEventListener("click", loadFact);
+
+const locationBtn = document.querySelector("#location-btn");
+const locationDisplay = document.querySelector("#location-display");
+
+locationBtn.addEventListener("click", function() {
+  if (!("geolocation" in navigator)) {
+    locationDisplay.textContent = "Geolocation isn't supported.";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(function(position) {
+    const lat = position.coords.latitude.toFixed(2);
+    const lon = position.coords.longitude.toFixed(2);
+    locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+  }, function(error) {
+    locationDisplay.textContent = "Location access was denied.";
+    console.warn(error);
+  });
+});
