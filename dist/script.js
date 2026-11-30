@@ -1,8 +1,14 @@
 "use strict";
-// Jordan Bradlim — Lab 11
-if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark");
+// Jordan Bradlim — Lab 12
+function getStoredTheme() {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
 }
+function applyStoredTheme() {
+    if (getStoredTheme() === "dark") {
+        document.body.classList.add("dark");
+    }
+}
+applyStoredTheme();
 const studentName = "Jordan Bradlim";
 let labsCompleted = 6;
 let isEnrolled = false;
@@ -19,6 +25,9 @@ const LikeCounter = {
         this.render();
     },
     render() {
+        if (!likeCount) {
+            return;
+        }
         likeCount.textContent = `${this.likes} likes`;
         if (this.likes >= 10) {
             likeMessage.textContent = "Wow, thanks for all the likes!";
@@ -32,7 +41,7 @@ const LikeCounter = {
     }
 };
 LikeCounter.render();
-if (likeBtn) {
+if (likeBtn && likeCount) {
     likeBtn.addEventListener("click", function () {
         LikeCounter.increment();
     });
@@ -91,11 +100,23 @@ locationBtn.addEventListener("click", function () {
         return;
     }
     navigator.geolocation.getCurrentPosition(function (position) {
-        const lat = position.coords.latitude.toFixed(2);
-        const lon = position.coords.longitude.toFixed(2);
-        locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+        const here = {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            accuracy: position.coords.accuracy,
+        };
+        locationDisplay.textContent =
+            `You're near ${here.latitude.toFixed(2)}, ${here.longitude.toFixed(2)}`;
     }, function (error) {
         locationDisplay.textContent = "Location access was denied.";
         console.warn(error);
     });
 });
+function formatLikes(value) {
+    if (typeof value === "string") {
+        return `${parseInt(value, 10)} likes`;
+    }
+    return `${value} likes`;
+}
+console.log(formatLikes(7)); // "7 likes"
+console.log(formatLikes("7")); // "7 likes"

@@ -1,8 +1,18 @@
-// Jordan Bradlim — Lab 11
+// Jordan Bradlim — Lab 12
 
-if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark");
+type Theme = "light" | "dark";
+
+function getStoredTheme(): Theme {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
 }
+
+function applyStoredTheme(): void {
+  if (getStoredTheme() === "dark") {
+    document.body.classList.add("dark");
+  }
+}
+
+applyStoredTheme();
 
 const studentName = "Jordan Bradlim";
 let labsCompleted = 6;
@@ -11,8 +21,8 @@ let isEnrolled = false;
 labsCompleted = labsCompleted + 1;
 console.log(`${studentName} has completed ${labsCompleted} labs.`);
 
-const likeBtn = document.querySelector("#like-btn")!;
-const likeCount = document.querySelector("#like-count")!;
+const likeBtn = document.querySelector<HTMLButtonElement>("#like-btn");
+const likeCount = document.querySelector<HTMLParagraphElement>("#like-count");
 const likeMessage = document.querySelector("#like-message")!;
 
 const LikeCounter = {
@@ -25,6 +35,10 @@ const LikeCounter = {
   },
 
   render(): void {
+    
+    if (!likeCount) {
+      return;
+    }
     likeCount.textContent = `${this.likes} likes`;
 
     if (this.likes >= 10) {
@@ -39,7 +53,7 @@ const LikeCounter = {
 
 LikeCounter.render();
 
-if (likeBtn) {
+if (likeBtn && likeCount) {
   likeBtn.addEventListener("click", function() {
     LikeCounter.increment();
   });
@@ -106,6 +120,12 @@ factBtn.addEventListener("click", loadFact);
 const locationBtn = document.querySelector("#location-btn")!;
 const locationDisplay = document.querySelector("#location-display")!;
 
+interface UserLocation {
+  latitude: number;
+  longitude: number;
+  accuracy?: number;
+}
+
 locationBtn.addEventListener("click", function() {
   if (!("geolocation" in navigator)) {
     locationDisplay.textContent = "Geolocation isn't supported.";
@@ -113,11 +133,24 @@ locationBtn.addEventListener("click", function() {
   }
 
   navigator.geolocation.getCurrentPosition(function(position) {
-    const lat = position.coords.latitude.toFixed(2);
-    const lon = position.coords.longitude.toFixed(2);
-    locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+    const here: UserLocation = {
+      latitude: position.coords.latitude,
+      longitude: position.coords.longitude,
+      accuracy: position.coords.accuracy,
+    };
+    locationDisplay.textContent =
+      `You're near ${here.latitude.toFixed(2)}, ${here.longitude.toFixed(2)}`;
   }, function(error) {
     locationDisplay.textContent = "Location access was denied.";
     console.warn(error);
   });
 });
+function formatLikes(value: number | string): string {
+  if (typeof value === "string") {
+    return `${parseInt(value, 10)} likes`;
+  }
+  return `${value} likes`;
+}
+
+console.log(formatLikes(7));      // "7 likes"
+console.log(formatLikes("7"));    // "7 likes"
