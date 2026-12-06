@@ -85,6 +85,7 @@
 <div id="vue-demo">
   <p>{{ likes }} likes</p>
   <button @click="increment">Like this page</button>
+<p v-if="showThanks">Thanks for all the love!</p>
 </div>
 </main>
 
@@ -101,6 +102,11 @@
     data() {
       return { likes: 0 };
     },
+    computed: {
+      showThanks() {
+        return this.likes >= 5;
+      }
+    },
     methods: {
       increment() {
         this.likes++;
@@ -108,5 +114,3 @@
     }
   }).mount("#vue-demo");
 </script>
-</body>
-</html>
