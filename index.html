@@ -81,12 +81,32 @@
 <p id="fact-display">Click the button to fetch a fact.</p>
 <button id="location-btn">Share My Location</button>
 <p id="location-display"></p>
+<h2>Vue Demo (separate from the counter above)</h2>
+<div id="vue-demo">
+  <p>{{ likes }} likes</p>
+  <button @click="increment">Like this page</button>
+</div>
 </main>
 
 <footer>
 <p>&copy; 2026 Jordan Bradlim</p>
 </footer>
 
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 <script src="dist/script.js"></script>
+<script>
+  const { createApp } = Vue;
+
+  createApp({
+    data() {
+      return { likes: 0 };
+    },
+    methods: {
+      increment() {
+        this.likes++;
+      }
+    }
+  }).mount("#vue-demo");
+</script>
 </body>
 </html>
