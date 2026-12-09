@@ -31,7 +31,7 @@ img {
 
 header {
   padding: 24px;
-  background-color: #0f9488;
+    background-color: #0b6b61;
   color: white;
   margin-bottom: 16px;
   position: sticky;
@@ -71,6 +71,7 @@ th, td {
 
 thead {
   background-color: #e6f7f4;
+  color: #111111;
 }
 
 input, textarea, select {
